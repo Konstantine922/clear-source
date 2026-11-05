@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Clear Source Dashboard</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <header>
+      <h1>Clear Source</h1>
+      <p>Business Information, Made Simple.</p>
+    </header>
+
+    <main id="main">
+      <h2>NYC Small Business Dashboard</h2>
+
+      <p>
+        Find relevant public business information without searching through
+        multiple websites.
+      </p>
+
+      <section aria-labelledby="filter-heading">
+        <h2 id="filter-heading">Explore Information</h2>
+
+        <form method="GET" action="/">
+          <label for="topic">Select a business topic:</label>
+
+          <select id="topic" name="topic">
+            <option value="all">All Topics</option>
+
+            {% for topic in topics %}
+            <option value="{{ topic.topic_id }}">{{ topic.topic_name }}</option>
+            {% endfor %}
+          </select>
+
+          <button type="submit">Apply Filter</button>
+        </form>
+      </section>
+
+      <section aria-labelledby="results-heading">
+        <h2 id="results-heading">Business Information</h2>
+
+        <p>{{ items|length }} information item(s) found.</p>
+
+        <p class="notice">These are demonstration records, not live alerts.</p>
+
+        {% for item in items %}
+        <article class="information-card">
+          <h3>{{ item.title }}</h3>
+          <p>{{ item.summary }}</p>
+
+          <p>
+            <strong>Category:</strong>
+            {{ item.topic_name }}
+          </p>
+
+          <p>
+            <strong>Source:</strong>
+            {{ item.source_name }}
+          </p>
+
+          <a href="{{ item.url }}" target="_blank" rel="noopener noreferrer">
+            View Original Source (opens new tab)
+          </a>
+        </article>
+        {% endfor %} {% if not items %}
+        <p>No information found for this topic.</p>
+        {% endif %}
+      </section>
+    </main>
+
+    <footer>
+      <p>Clear Source | IT 4998 Capstone Project</p>
+    </footer>
+  </body>
+</html>
