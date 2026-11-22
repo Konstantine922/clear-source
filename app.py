@@ -18,12 +18,12 @@ def home():
         ).fetchall()
 
         query = """
-            SELECT i.title, i.summary, i.url,
-                   t.topic_name, s.source_name
-            FROM information_items i
-            JOIN topics t ON i.topic_id = t.topic_id
-            JOIN sources s ON i.source_id = s.source_id
-        """
+    SELECT i.title, i.summary, i.url, i.publication_date,
+           t.topic_name, s.source_name
+    FROM information_items i
+    JOIN topics t ON i.topic_id = t.topic_id
+    JOIN sources s ON i.source_id = s.source_id
+"""
         parameters = []
 
         if selected_topic != "all":

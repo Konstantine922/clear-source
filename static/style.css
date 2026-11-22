@@ -1,3 +1,5 @@
+/* GENERAL PAGE STYLING */
+
 body {
     margin: 0;
     font-family: Arial, sans-serif;
@@ -7,12 +9,34 @@ body {
     color: #172b40;
 }
 
+/* HEADER */
+
 header {
     background: #153b5b;
     color: white;
-    padding: 24px;
+    padding: 28px 24px;
     text-align: center;
 }
+
+header h1 {
+    margin-bottom: 4px;
+}
+
+header p {
+    margin-top: 0;
+}
+
+/* LOGO */
+
+.site-logo {
+    width: 110px;
+    height: auto;
+    display: block;
+    margin: 0 auto 12px;
+    object-fit: contain;
+}
+
+/* MAIN CONTENT */
 
 main {
     max-width: 850px;
@@ -20,51 +44,120 @@ main {
     padding: 20px;
 }
 
+h2 {
+    color: #153b5b;
+}
+
+/* FILTER SECTION */
+
+.filter-section {
+    background: #e8f0f7;
+    padding: 24px;
+    margin: 28px 0;
+    border: 1px solid #c7d8e8;
+    border-left: 5px solid #153b5b;
+    border-radius: 10px;
+}
+
+.filter-section h2 {
+    margin-top: 0;
+    margin-bottom: 8px;
+}
+
+.filter-section p {
+    margin-top: 0;
+    margin-bottom: 16px;
+}
+
+/* FILTER FORM */
+
 form {
     background: white;
-    padding: 20px;
+    padding: 22px;
     border-radius: 8px;
-    margin: 24px 0;
+    margin: 0;
 }
 
 label {
     display: block;
     font-weight: bold;
-    margin-bottom: 8px;
+    margin-bottom: 10px;
 }
 
 select,
 button {
     font: inherit;
-    padding: 10px;
+    padding: 12px 14px;
     margin: 5px 8px 5px 0;
+    box-sizing: border-box;
 }
+
+/* DROPDOWN */
+
+select {
+    background: white;
+    color: #172b40;
+    border: 1px solid #7b8fa3;
+    border-radius: 5px;
+    min-width: 220px;
+    max-width: 100%;
+}
+
+/* APPLY FILTER BUTTON */
 
 button {
     background: #153b5b;
     color: white;
-    border: none;
-    border-radius: 5px;
+    border: 2px solid #153b5b;
+    border-radius: 6px;
+    font-weight: bold;
     cursor: pointer;
+    transition: background 0.2s ease;
 }
+
+button:hover {
+    background: #24577e;
+    border-color: #24577e;
+}
+
+button:active {
+    background: #102f49;
+}
+
+/* INFORMATION CARDS */
 
 .information-card {
     background: white;
-    padding: 20px;
+    padding: 22px;
     margin: 16px 0;
     border: 1px solid #d5dce3;
     border-radius: 8px;
 }
+
+.information-card h3 {
+    color: #153b5b;
+    margin-top: 0;
+}
+
+/* LINKS */
 
 a {
     color: #075a9c;
     text-decoration: underline;
 }
 
+a:hover {
+    color: #153b5b;
+}
+
+/* KEYBOARD ACCESSIBILITY */
+
 :focus-visible {
     outline: 3px solid #b04a00;
     outline-offset: 3px;
 }
+
+/* SKIP NAVIGATION LINK */
 
 .skip-link {
     position: absolute;
@@ -73,15 +166,40 @@ a {
     padding: 10px;
     background: white;
     color: #172b40;
+    z-index: 100;
 }
 
 .skip-link:focus {
     top: 10px;
 }
 
+/* DEMONSTRATION DATA NOTICE */
+
 .notice {
+    background: #fff4db;
+    color: #473600;
+    border-left: 4px solid #a66b00;
+    padding: 16px 18px;
+    margin: 18px 0 24px;
+    border-radius: 5px;
+    font-size: 15px;
+}
+
+.notice strong {
+    display: block;
+    margin-bottom: 4px;
+}
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #41566b;
     font-size: 14px;
 }
+
+/* MOBILE RESPONSIVENESS */
 
 @media (max-width: 600px) {
     main {
@@ -89,16 +207,28 @@ a {
         padding: 15px;
     }
 
+    .filter-section {
+        padding: 16px;
+    }
+
+    form {
+        padding: 16px;
+    }
+
     select,
     button {
         width: 100%;
+        margin: 6px 0;
+        min-width: 0;
+    }
+
+    .information-card {
+        padding: 16px;
     }
 }
 
-.site-logo {
-    width: 110px;
-    height: auto;
-    display: block;
-    margin: 0 auto 12px;
-    object-fit: contain;
+@media (prefers-reduced-motion: reduce) {
+    button {
+        transition: none;
+    }
 }
