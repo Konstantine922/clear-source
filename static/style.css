@@ -48,7 +48,7 @@ h2 {
     color: #153b5b;
 }
 
-/* FILTER SECTION */
+/* SEARCH AND FILTER SECTION */
 
 .filter-section {
     background: #e8f0f7;
@@ -69,48 +69,66 @@ h2 {
     margin-bottom: 16px;
 }
 
-/* FILTER FORM */
+/* SEARCH AND FILTER FORM */
 
-form {
+.filter-section form {
     background: white;
     padding: 22px;
     border-radius: 8px;
     margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.search-field,
+.topic-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
 }
 
 label {
     display: block;
     font-weight: bold;
-    margin-bottom: 10px;
+    margin: 0;
 }
 
-select,
-button {
-    font: inherit;
-    padding: 12px 14px;
-    margin: 5px 8px 5px 0;
+/* SEARCH INPUT AND TOPIC DROPDOWN */
+
+.search-field input,
+.topic-field select {
+    width: 100%;
+    min-width: 0;
     box-sizing: border-box;
-}
-
-/* DROPDOWN */
-
-select {
+    padding: 12px 14px;
+    margin: 0;
+    border: 1px solid #7b8fa3;
+    border-radius: 6px;
     background: white;
     color: #172b40;
-    border: 1px solid #7b8fa3;
-    border-radius: 5px;
-    min-width: 220px;
-    max-width: 100%;
+    font: inherit;
 }
 
-/* APPLY FILTER BUTTON */
+.search-field input::placeholder {
+    color: #526579;
+}
+
+.topic-field select {
+    cursor: pointer;
+}
+
+/* SEARCH AND FILTER BUTTON */
 
 button {
     background: #153b5b;
     color: white;
     border: 2px solid #153b5b;
     border-radius: 6px;
+    font: inherit;
     font-weight: bold;
+    padding: 12px 24px;
+    box-sizing: border-box;
     cursor: pointer;
     transition: background 0.2s ease;
 }
@@ -124,6 +142,32 @@ button:active {
     background: #102f49;
 }
 
+/* FILTER ACTIONS */
+
+.filter-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-top: 4px;
+}
+
+.filter-actions button {
+    margin: 0;
+}
+
+/* CLEAR FILTERS LINK */
+
+.clear-filters {
+    color: #075a9c;
+    font-weight: bold;
+    text-decoration: underline;
+}
+
+.clear-filters:hover {
+    color: #153b5b;
+}
+
 /* INFORMATION CARDS */
 
 .information-card {
@@ -135,6 +179,25 @@ button:active {
 }
 
 .information-card h3 {
+    color: #153b5b;
+    margin-top: 0;
+}
+
+.information-card p {
+    overflow-wrap: anywhere;
+}
+
+/* EMPTY SEARCH RESULTS */
+
+.empty-state {
+    background: white;
+    border: 1px solid #d5dce3;
+    border-radius: 8px;
+    padding: 24px;
+    margin: 20px 0;
+}
+
+.empty-state h3 {
     color: #153b5b;
     margin-top: 0;
 }
@@ -202,6 +265,7 @@ footer {
 /* MOBILE RESPONSIVENESS */
 
 @media (max-width: 600px) {
+
     main {
         margin: 10px auto;
         padding: 15px;
@@ -211,21 +275,40 @@ footer {
         padding: 16px;
     }
 
-    form {
+    .filter-section form {
         padding: 16px;
     }
 
-    select,
-    button {
+    .search-field input,
+    .topic-field select {
         width: 100%;
-        margin: 6px 0;
         min-width: 0;
+    }
+
+    .filter-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .filter-actions button {
+        width: 100%;
+    }
+
+    .clear-filters {
+        text-align: center;
+        padding: 8px;
     }
 
     .information-card {
         padding: 16px;
     }
+
+    .empty-state {
+        padding: 16px;
+    }
 }
+
+/* REDUCED MOTION ACCESSIBILITY */
 
 @media (prefers-reduced-motion: reduce) {
     button {

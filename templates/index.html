@@ -10,6 +10,7 @@
 </head>
 
 <body>
+
   <a class="skip-link" href="#main">
     Skip to main content
   </a>
@@ -30,45 +31,71 @@
       searching through multiple websites.
     </p>
 
-    <!-- FILTER SECTION -->
+    <!-- SEARCH AND FILTER SECTION -->
 
     <section class="filter-section" aria-labelledby="filter-heading">
+
       <h2 id="filter-heading">
-        Explore Information
+        Find Business Resources
       </h2>
 
       <p>
-        Choose a business topic to explore relevant resources.
+        Search by keyword or select a business topic
+        to explore relevant resources.
       </p>
 
-      <form method="GET" action="/">
+      <form method="GET" action="{{ url_for('home') }}">
 
-        <label for="topic">
-          Select a business topic:
-        </label>
+        <div class="search-field">
 
-        <select id="topic" name="topic">
+          <label for="search">
+            Search by keyword:
+          </label>
 
-          <option value="all" {% if selected_topic=="all" %} selected {% endif %}>
-            All Topics
-          </option>
+          <input type="search" id="search" name="search" placeholder="e.g. licensing, funding, permits"
+            value="{{ search_query|default('') }}" />
 
-          {% for topic in topics %}
+        </div>
 
-          <option value="{{ topic.topic_id }}" {% if selected_topic|string==topic.topic_id|string %} selected {% endif
-            %}>
-            {{ topic.topic_name }}
-          </option>
+        <div class="topic-field">
 
-          {% endfor %}
+          <label for="topic">
+            Select a business topic:
+          </label>
 
-        </select>
+          <select id="topic" name="topic">
 
-        <button type="submit">
-          Apply Filter
-        </button>
+            <option value="all" {% if selected_topic=="all" %} selected {% endif %}>
+              All Topics
+            </option>
+
+            {% for topic in topics %}
+
+            <option value="{{ topic.topic_id }}" {% if selected_topic|string==topic.topic_id|string %} selected {% endif
+              %}>
+              {{ topic.topic_name }}
+            </option>
+
+            {% endfor %}
+
+          </select>
+
+        </div>
+
+        <div class="filter-actions">
+
+          <button type="submit">
+            Search &amp; Filter
+          </button>
+
+          <a class="clear-filters" href="{{ url_for('home') }}">
+            Clear filters
+          </a>
+
+        </div>
 
       </form>
+
     </section>
 
     <!-- RESULTS SECTION -->
@@ -81,6 +108,9 @@
 
       <p role="status">
         {{ items|length }} information item(s) found.
+        {% if search_query %}
+        Search results for "{{ search_query }}".
+        {% endif %}
       </p>
 
       <!-- DEMONSTRATION DATA NOTICE -->
@@ -110,17 +140,23 @@
           <strong>Source:</strong>
           {{ item.source_name }}
         </p>
+
         {% if item.publication_date %}
+
         <p>
           <strong>Published:</strong>
           {{ item.publication_date }}
         </p>
+
         {% else %}
+
         <p>
           <strong>Publication date:</strong>
           Not available
         </p>
+
         {% endif %}
+
         <a href="{{ item.url }}" target="_blank" rel="noopener noreferrer">
           View Original Source (opens new tab)
         </a>
@@ -131,9 +167,19 @@
 
       {% if not items %}
 
-      <p>
-        No information found for this topic.
-      </p>
+      <div class="empty-state">
+
+        <h3>No matching resources found</h3>
+
+        <p>
+          Try a different keyword or select another business topic.
+        </p>
+
+        <a href="{{ url_for('home') }}">
+          View all resources
+        </a>
+
+      </div>
 
       {% endif %}
 
@@ -142,9 +188,11 @@
   </main>
 
   <footer>
+
     <p>
       Clear Source | IT 4998 Capstone Project
     </p>
+
   </footer>
 
 </body>

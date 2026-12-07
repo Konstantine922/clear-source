@@ -1,16 +1,20 @@
+
 from flask import Flask, render_template, request
 import sqlite3
 
 app = Flask(__name__)
+
 
 def get_db():
     connection = sqlite3.connect("clearsource.db")
     connection.row_factory = sqlite3.Row
     return connection
 
+
 @app.route("/")
 def home():
     selected_topic = request.args.get("topic", "all")
+    search_query = request.args.get("search", "").strip()
 
     with get_db() as connection:
         topics = connection.execute(
@@ -18,17 +22,32 @@ def home():
         ).fetchall()
 
         query = """
-    SELECT i.title, i.summary, i.url, i.publication_date,
-           t.topic_name, s.source_name
-    FROM information_items i
-    JOIN topics t ON i.topic_id = t.topic_id
-    JOIN sources s ON i.source_id = s.source_id
-"""
+            SELECT i.title, i.summary, i.url, i.publication_date,
+                   t.topic_name, s.source_name
+            FROM information_items i
+            JOIN topics t ON i.topic_id = t.topic_id
+            JOIN sources s ON i.source_id = s.source_id
+            WHERE 1=1
+        """
+
         parameters = []
 
         if selected_topic != "all":
-            query += " WHERE t.topic_id = ?"
+            query += " AND t.topic_id = ?"
             parameters.append(selected_topic)
+
+        if search_query:
+            query += """
+                AND (
+                    i.title LIKE ?
+                    OR i.summary LIKE ?
+                    OR t.topic_name LIKE ?
+                    OR s.source_name LIKE ?
+                )
+            """
+
+            search_term = "%" + search_query + "%"
+            parameters.extend([search_term] * 4)
 
         query += " ORDER BY i.item_id"
 
@@ -40,8 +59,10 @@ def home():
         "index.html",
         topics=topics,
         items=items,
-        selected_topic=selected_topic
+        selected_topic=selected_topic,
+        search_query=search_query
     )
+
 
 if __name__ == "__main__":
     app.run(debug=True)
