@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="description"
+    content="Learn how Clear Source aims to make public business information more accessible to small businesses in New York City.">
+
+  <title>About Us &amp; Social Impact | Clear Source</title>
+
+  <link rel="icon" type="image/png" href="{{ url_for('static', filename='logo.png') }}?v=2">
+
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+  <a href="#main" class="skip-link">
+    Skip to main content
+  </a>
+
+  <!-- HEADER -->
+
+  <header class="site-header">
+
+    <div class="header-container">
+
+      <a href="{{ url_for('home') }}" class="brand">
+
+        <img src="{{ url_for('static', filename='logo.png') }}" alt="" class="site-logo">
+
+        <span class="brand-name">Clear Source</span>
+
+      </a>
+
+      <nav class="site-nav" aria-label="Main navigation">
+
+        <a href="{{ url_for('home') }}">
+          Resources
+        </a>
+
+        <a href="{{ url_for('about') }}" aria-current="page">
+          About &amp; Social Impact
+        </a>
+
+      </nav>
+
+    </div>
+
+  </header>
+
+
+  <main id="main" class="about-main">
+
+    <!-- ABOUT HERO -->
+
+    <section class="about-hero">
+
+      <div class="about-hero-container">
+
+        <span class="eyebrow">ABOUT CLEAR SOURCE</span>
+
+        <h1>
+          Information should be<br>
+          accessible to everyone.
+        </h1>
+
+        <p>
+          We believe that access to relevant business
+          information should not depend on the size of
+          a company, its budget or its available resources.
+        </p>
+
+        <a href="{{ url_for('home') }}#resources" class="hero-button">
+          Discover our resources &rarr;
+        </a>
+
+      </div>
+
+    </section>
+
+
+    <div class="page-container">
+
+      <!-- OUR MISSION -->
+
+      <section id="mission" class="mission-section">
+
+        <div class="mission-heading">
+
+          <span class="section-label">OUR PURPOSE</span>
+
+          <h2>Making information work for small businesses.</h2>
+
+        </div>
+
+        <div class="mission-content">
+
+          <p>
+            Clear Source is an independent digital initiative
+            designed to simplify access to publicly available
+            business information for small businesses in
+            New York City.
+          </p>
+
+          <p>
+            Our mission is to reduce information barriers
+            by bringing relevant government resources,
+            business guidance and support opportunities
+            together in one accessible platform.
+          </p>
+
+          <p>
+            By making information easier to discover and
+            understand, Clear Source aims to help business
+            owners make more informed decisions.
+          </p>
+
+        </div>
+
+      </section>
+
+
+      <!-- PROBLEM AND SOLUTION -->
+
+      <section class="challenge-section" aria-labelledby="challenge-heading">
+
+        <div class="section-heading">
+
+          <span class="section-label">WHY WE EXIST</span>
+
+          <h2 id="challenge-heading">
+            Bridging the information gap
+          </h2>
+
+        </div>
+
+        <div class="about-grid">
+
+          <article class="about-card">
+
+            <span class="card-number" aria-hidden="true">
+              01
+            </span>
+
+            <h3>The challenge</h3>
+
+            <p>
+              Small businesses often lack the time,
+              financial resources and dedicated teams
+              needed to monitor regulatory changes,
+              funding opportunities and business
+              developments.
+            </p>
+
+            <p>
+              Important information is frequently
+              distributed across multiple websites,
+              making it difficult to discover and navigate.
+            </p>
+
+          </article>
+
+          <article class="about-card">
+
+            <span class="card-number" aria-hidden="true">
+              02
+            </span>
+
+            <h3>Our approach</h3>
+
+            <p>
+              Clear Source brings relevant public
+              information together in a centralized,
+              searchable resource directory.
+            </p>
+
+            <p>
+              Users can explore business topics,
+              search by keyword and access original
+              government sources without subscriptions
+              or registration.
+            </p>
+
+          </article>
+
+        </div>
+
+      </section>
+
+
+      <!-- CORE PRINCIPLES -->
+
+      <section class="principles-section" aria-labelledby="principles-heading">
+
+        <div class="section-heading">
+
+          <span class="section-label">WHAT GUIDES US</span>
+
+          <h2 id="principles-heading">
+            Built around three principles
+          </h2>
+
+        </div>
+
+        <div class="principles-grid">
+
+          <article class="principle-card">
+
+            <div class="principle-icon" aria-hidden="true">
+              &#9671;
+            </div>
+
+            <h3>Accessibility</h3>
+
+            <p>
+              Information should be easy to access,
+              navigate and understand, regardless
+              of technical experience.
+            </p>
+
+          </article>
+
+          <article class="principle-card">
+
+            <div class="principle-icon" aria-hidden="true">
+              &#10003;
+            </div>
+
+            <h3>Transparency</h3>
+
+            <p>
+              Every resource connects users to its
+              original source, supporting informed
+              decisions and independent verification.
+            </p>
+
+          </article>
+
+          <article class="principle-card">
+
+            <div class="principle-icon" aria-hidden="true">
+              &#9878;
+            </div>
+
+            <h3>Equal opportunity</h3>
+
+            <p>
+              Smaller businesses deserve opportunities
+              to access information without unnecessary
+              financial or technical barriers.
+            </p>
+
+          </article>
+
+        </div>
+
+      </section>
+
+
+      <!-- SOCIAL IMPACT -->
+
+      <section id="social-impact" class="impact-section">
+
+        <div class="impact-content">
+
+          <span class="section-label">SOCIAL IMPACT</span>
+
+          <h2>Supporting a more equitable business environment.</h2>
+
+          <p>
+            Clear Source addresses the economic dimension
+            of social justice by focusing on unequal access
+            to information and business resources.
+          </p>
+
+          <p>
+            Larger organizations often have dedicated
+            research teams, professional advisors and
+            access to paid information services.
+            Small businesses may not have the same
+            opportunities.
+          </p>
+
+          <p>
+            Clear Source aims to reduce this gap by
+            making public business information easier
+            to discover and freely accessible.
+          </p>
+
+        </div>
+
+        <div class="impact-goals">
+
+          <h3>Our intended impact</h3>
+
+          <ul class="check-list">
+
+            <li>Reduce information barriers</li>
+
+            <li>Support informed business decisions</li>
+
+            <li>Improve access to public resources</li>
+
+            <li>Promote economic inclusion</li>
+
+            <li>Reduce time spent searching for information</li>
+
+          </ul>
+
+        </div>
+
+      </section>
+
+
+      <!-- ACCESSIBILITY -->
+
+      <section id="accessibility" class="accessibility-section">
+
+        <div class="section-heading">
+
+          <span class="section-label">INCLUSIVE DESIGN</span>
+
+          <h2>Designed with accessibility in mind</h2>
+
+          <p>
+            Clear Source incorporates accessibility
+            features to support users with different
+            needs, devices and levels of digital experience.
+          </p>
+
+        </div>
+
+        <div class="accessibility-grid">
+
+          <article class="feature-card">
+
+            <h3>Keyboard navigation</h3>
+
+            <p>
+              Navigate interactive elements using
+              a keyboard, with visible focus indicators.
+            </p>
+
+          </article>
+
+          <article class="feature-card">
+
+            <h3>Responsive design</h3>
+
+            <p>
+              Access resources on desktop computers,
+              tablets and mobile devices.
+            </p>
+
+          </article>
+
+          <article class="feature-card">
+
+            <h3>Clear information</h3>
+
+            <p>
+              Read concise descriptions, meaningful
+              headings and clearly labeled controls.
+            </p>
+
+          </article>
+
+          <article class="feature-card">
+
+            <h3>Free access</h3>
+
+            <p>
+              Explore available resources without
+              creating an account or paying
+              subscription fees.
+            </p>
+
+          </article>
+
+        </div>
+
+      </section>
+
+
+      <!-- DATA TRANSPARENCY -->
+
+      <section id="data-transparency" class="transparency-section">
+
+        <div class="section-heading">
+
+          <span class="section-label">OUR INFORMATION</span>
+
+          <h2>Data transparency</h2>
+
+        </div>
+
+        <p>
+          Clear Source organizes publicly available
+          information from government websites and
+          public business support organizations.
+        </p>
+
+        <p>
+          Resources are currently selected and maintained
+          manually. The platform does not provide
+          real-time updates or professional legal,
+          financial or regulatory advice.
+        </p>
+
+        <p>
+          Users should always consult the original
+          sources for the latest information,
+          eligibility requirements and official guidance.
+        </p>
+
+        <div class="project-note">
+
+          <h3>About this initiative</h3>
+
+          <p>
+            Clear Source was developed as part of
+            the IT 4998 Capstone Project, exploring
+            how technology can help address social
+            and economic inequalities.
+          </p>
+
+          <p>
+            Clear Source is an independent educational
+            initiative and is not an official
+            government website.
+          </p>
+
+        </div>
+
+      </section>
+
+
+      <!-- CALL TO ACTION -->
+
+      <section class="about-cta">
+
+        <span class="eyebrow">START EXPLORING</span>
+
+        <h2>Find the information your business needs.</h2>
+
+        <p>
+          Explore public resources, business guidance
+          and support opportunities in one place.
+        </p>
+
+        <a href="{{ url_for('home') }}#resources" class="hero-button">
+          Explore business resources &rarr;
+        </a>
+
+      </section>
+
+    </div>
+
+  </main>
+
+
+  <!-- FOOTER -->
+
+  <footer class="site-footer">
+
+    <div class="footer-container">
+
+      <div class="footer-brand">
+
+        <h2>Clear Source</h2>
+
+        <p>Business information, made simple.</p>
+
+        <p>
+          Making public information more accessible
+          to small businesses in New York City.
+        </p>
+
+      </div>
+
+      <div class="footer-column">
+
+        <h3>Explore</h3>
+
+        <a href="{{ url_for('home') }}#resources">
+          Business resources
+        </a>
+
+        <a href="{{ url_for('home') }}#topics-heading">
+          Business topics
+        </a>
+
+      </div>
+
+      <div class="footer-column">
+
+        <h3>About Clear Source</h3>
+
+        <a href="{{ url_for('about') }}#mission">
+          Our mission
+        </a>
+
+        <a href="{{ url_for('about') }}#social-impact">
+          Social impact
+        </a>
+
+        <a href="{{ url_for('about') }}#accessibility">
+          Accessibility
+        </a>
+
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+
+      <span>&copy; 2026 Clear Source.</span>
+
+      <span>An independent educational initiative.</span>
+
+    </div>
+
+  </footer>
+
+</body>
+
+</html>

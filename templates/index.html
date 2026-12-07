@@ -1,197 +1,464 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Clear Source Dashboard</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  <meta name="description"
+    content="Discover public business resources, funding opportunities and regulatory guidance for small businesses in New York City.">
+
+  <title>Clear Source | NYC Business Resources</title>
+
+  <link rel="icon" type="image/png" href="{{ url_for('static', filename='logo.png') }}?v=2">
+
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 
 <body>
 
-  <a class="skip-link" href="#main">
+  <a href="#main" class="skip-link">
     Skip to main content
   </a>
 
-  <header>
-    <img src="{{ url_for('static', filename='logo.png') }}" alt="Clear Source logo" class="site-logo" />
+  <!-- HEADER -->
 
-    <h1>Clear Source</h1>
-    <p>Business Information, Made Simple.</p>
+  <header class="site-header">
+
+    <div class="header-container">
+
+      <a href="{{ url_for('home') }}" class="brand">
+        <img src="{{ url_for('static', filename='logo.png') }}" alt="" class="site-logo">
+        <span class="brand-name">Clear Source</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Main navigation">
+
+        <a href="{{ url_for('home') }}" aria-current="page">
+          Resources
+        </a>
+
+        <a href="{{ url_for('about') }}">
+          About &amp; Social Impact
+        </a>
+
+      </nav>
+
+    </div>
+
   </header>
 
-  <main id="main">
 
-    <h2>NYC Small Business Dashboard</h2>
+  <main id="main" class="dashboard-main">
 
-    <p>
-      Find relevant public business information without
-      searching through multiple websites.
-    </p>
+    <!-- HERO SECTION -->
 
-    <!-- SEARCH AND FILTER SECTION -->
+    <section class="hero">
 
-    <section class="filter-section" aria-labelledby="filter-heading">
+      <div class="hero-container">
 
-      <h2 id="filter-heading">
-        Find Business Resources
-      </h2>
+        <div class="hero-content">
 
-      <p>
-        Search by keyword or select a business topic
-        to explore relevant resources.
-      </p>
+          <span class="eyebrow">
+            BUILT FOR NYC SMALL BUSINESSES
+          </span>
 
-      <form method="GET" action="{{ url_for('home') }}">
+          <h1>Business information,<br>made simple.</h1>
 
-        <div class="search-field">
+          <p>
+            Discover business resources, funding opportunities
+            and regulatory guidance in one place.
+            Spend less time searching and more time
+            growing your business.
+          </p>
 
-          <label for="search">
-            Search by keyword:
-          </label>
-
-          <input type="search" id="search" name="search" placeholder="e.g. licensing, funding, permits"
-            value="{{ search_query|default('') }}" />
-
-        </div>
-
-        <div class="topic-field">
-
-          <label for="topic">
-            Select a business topic:
-          </label>
-
-          <select id="topic" name="topic">
-
-            <option value="all" {% if selected_topic=="all" %} selected {% endif %}>
-              All Topics
-            </option>
-
-            {% for topic in topics %}
-
-            <option value="{{ topic.topic_id }}" {% if selected_topic|string==topic.topic_id|string %} selected {% endif
-              %}>
-              {{ topic.topic_name }}
-            </option>
-
-            {% endfor %}
-
-          </select>
-
-        </div>
-
-        <div class="filter-actions">
-
-          <button type="submit">
-            Search &amp; Filter
-          </button>
-
-          <a class="clear-filters" href="{{ url_for('home') }}">
-            Clear filters
+          <a href="#resources" class="hero-button">
+            Explore resources &rarr;
           </a>
 
         </div>
 
-      </form>
+        <div class="hero-visual" aria-hidden="true">
+
+          <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+
+            <circle cx="210" cy="150" r="140" fill="#ffffff" opacity="0.04" />
+
+            <circle cx="210" cy="150" r="110" fill="#ffffff" opacity="0.06" />
+
+            <rect x="65" y="85" width="230" height="165" rx="14" fill="#416c88" />
+
+            <rect x="95" y="40" width="230" height="165" rx="14" fill="#e8f0f7" />
+
+            <rect x="120" y="65" width="100" height="12" rx="4" fill="#153b5b" />
+
+            <rect x="120" y="95" width="22" height="22" rx="5" fill="#729bb2" />
+
+            <rect x="155" y="101" width="135" height="9" rx="4" fill="#9db7c9" />
+
+            <rect x="120" y="130" width="22" height="22" rx="5" fill="#729bb2" />
+
+            <rect x="155" y="136" width="110" height="9" rx="4" fill="#9db7c9" />
+
+            <rect x="120" y="165" width="22" height="22" rx="5" fill="#729bb2" />
+
+            <rect x="155" y="171" width="125" height="9" rx="4" fill="#9db7c9" />
+
+            <circle cx="305" cy="210" r="48" fill="#ffffff" />
+
+            <circle cx="298" cy="202" r="20" stroke="#153b5b" stroke-width="7" fill="none" />
+
+            <path d="M313 217 L330 234" stroke="#153b5b" stroke-width="8" stroke-linecap="round" />
+
+          </svg>
+
+        </div>
+
+      </div>
+
+      <!-- DYNAMIC STATISTICS -->
+
+      <div class="stats-container">
+
+        <div class="stat-item">
+          <strong>{{ total_resources }}</strong>
+          <span>Business resources</span>
+        </div>
+
+        <div class="stat-item">
+          <strong>{{ total_topics }}</strong>
+          <span>Business topics</span>
+        </div>
+
+        <div class="stat-item">
+          <strong>{{ total_sources }}</strong>
+          <span>Public sources</span>
+        </div>
+
+      </div>
 
     </section>
 
-    <!-- RESULTS SECTION -->
 
-    <section aria-labelledby="results-heading">
+    <div class="page-container">
 
-      <h2 id="results-heading">
-        Business Information
-      </h2>
+      <!-- BUSINESS TOPICS -->
 
-      <p role="status">
-        {{ items|length }} information item(s) found.
-        {% if search_query %}
-        Search results for "{{ search_query }}".
+      <section class="topics-section" aria-labelledby="topics-heading">
+
+        <div class="section-heading">
+
+          <span class="section-label">DISCOVER</span>
+
+          <h2 id="topics-heading">Explore by topic</h2>
+
+          <p>
+            Find information relevant to your business needs.
+          </p>
+
+        </div>
+
+        <div class="topics-grid">
+
+          {% for topic in topics %}
+
+          <a href="{{ url_for('home', topic=topic.topic_id) }}#resources"
+            class="topic-card {% if selected_topic|string == topic.topic_id|string %}active-topic{% endif %}" {% if
+            selected_topic|string==topic.topic_id|string %} aria-current="true" {% endif %}>
+
+            <div class="topic-icon" aria-hidden="true">
+
+              {% if topic.topic_id == 1 %}
+              &#9878;
+              {% elif topic.topic_id == 2 %}
+              $
+              {% elif topic.topic_id == 3 %}
+              &#8599;
+              {% elif topic.topic_id == 4 %}
+              &#9638;
+              {% elif topic.topic_id == 5 %}
+              %
+              {% elif topic.topic_id == 6 %}
+              &#10003;
+              {% else %}
+              &#9671;
+              {% endif %}
+
+            </div>
+
+            <span class="topic-name">
+              {{ topic.topic_name }}
+            </span>
+
+            <span class="topic-arrow" aria-hidden="true">
+              &rarr;
+            </span>
+
+          </a>
+
+          {% endfor %}
+
+        </div>
+
+      </section>
+
+
+      <!-- SEARCH AND RESOURCES -->
+
+      <section id="resources" class="resources-section" aria-labelledby="resources-heading">
+
+        <div class="section-heading">
+
+          <span class="section-label">
+            RESOURCE DIRECTORY
+          </span>
+
+          <h2 id="resources-heading">
+            Find business resources
+          </h2>
+
+          <p>
+            Search by keyword or filter by business topic.
+          </p>
+
+        </div>
+
+        <div class="filter-section">
+
+          <form method="GET" action="{{ url_for('home') }}#resources">
+
+            <div class="search-field">
+
+              <label for="search">Search resources</label>
+
+              <input type="search" id="search" name="search" placeholder="Try funding, permits or licensing..."
+                value="{{ search_query|default('') }}">
+
+            </div>
+
+            <div class="topic-field">
+
+              <label for="topic">Business topic</label>
+
+              <select id="topic" name="topic">
+
+                <option value="all" {% if selected_topic=="all" %} selected {% endif %}>
+                  All Topics
+                </option>
+
+                {% for topic in topics %}
+
+                <option value="{{ topic.topic_id }}" {% if selected_topic|string==topic.topic_id|string %} selected {%
+                  endif %}>
+                  {{ topic.topic_name }}
+                </option>
+
+                {% endfor %}
+
+              </select>
+
+            </div>
+
+            <div class="filter-actions">
+
+              <button type="submit">
+                Search &amp; Filter
+              </button>
+
+              <a href="{{ url_for('home') }}#resources" class="clear-filters">
+                Clear filters
+              </a>
+
+            </div>
+
+          </form>
+
+        </div>
+
+
+        <!-- RESULTS -->
+
+        <div class="results-header">
+
+          <h2>Available resources</h2>
+
+          <p class="result-count" role="status">
+
+            {{ items|length }}
+            {% if items|length == 1 %}
+            resource
+            {% else %}
+            resources
+            {% endif %}
+            found
+
+            {% if search_query %}
+            for "{{ search_query }}"
+            {% endif %}
+
+          </p>
+
+        </div>
+
+
+        <!-- RESOURCE CARDS -->
+
+        <div class="resources-grid">
+
+          {% for item in items %}
+
+          <article class="information-card resource-card">
+
+            <span class="category-label">
+              {{ item.topic_name }}
+            </span>
+
+            <h3>{{ item.title }}</h3>
+
+            <p class="resource-description">
+              {{ item.summary }}
+            </p>
+
+            <div class="resource-meta">
+
+              <span class="source-label">Source</span>
+
+              <strong>{{ item.source_name }}</strong>
+
+              {% if item.publication_date %}
+
+              <span class="publication-date">
+                Published: {{ item.publication_date }}
+              </span>
+
+              {% endif %}
+
+            </div>
+
+            <a href="{{ item.url }}" target="_blank" rel="noopener noreferrer" class="resource-link"
+              aria-label="Explore {{ item.title }} (opens in a new tab)">
+              Explore resource
+              <span aria-hidden="true">&#8599;</span>
+            </a>
+
+          </article>
+
+          {% endfor %}
+
+        </div>
+
+
+        {% if not items %}
+
+        <div class="empty-state">
+
+          <h3>No matching resources found</h3>
+
+          <p>
+            Try a different keyword or select another
+            business topic.
+          </p>
+
+          <a href="{{ url_for('home') }}#resources" class="primary-link">
+            View all resources
+          </a>
+
+        </div>
+
         {% endif %}
-      </p>
 
-      <!-- DEMONSTRATION DATA NOTICE -->
 
-      <p class="notice">
-        <strong>Demonstration Data:</strong>
-        This dashboard displays sample information for educational purposes.
-        For the latest updates, please visit the original sources.
-      </p>
+        <!-- DATA TRANSPARENCY -->
 
-      <!-- INFORMATION CARDS -->
+        <aside class="notice">
 
-      {% for item in items %}
+          <strong>About our information</strong>
 
-      <article class="information-card">
+          <p>
+            Clear Source brings together publicly available
+            business resources from government websites.
+            Information is manually maintained and may not
+            reflect the latest updates. Please visit the
+            original sources for current information
+            and official guidance.
+          </p>
 
-        <h3>{{ item.title }}</h3>
+          <p>
+            Resource links open in a new tab.
+            Publication dates are displayed when available.
+          </p>
 
-        <p>{{ item.summary }}</p>
+        </aside>
+
+      </section>
+
+    </div>
+
+  </main>
+
+
+  <!-- FOOTER -->
+
+  <footer class="site-footer">
+
+    <div class="footer-container">
+
+      <div class="footer-brand">
+
+        <h2>Clear Source</h2>
 
         <p>
-          <strong>Category:</strong>
-          {{ item.topic_name }}
+          Business information, made simple.
         </p>
 
         <p>
-          <strong>Source:</strong>
-          {{ item.source_name }}
+          Making public information more accessible
+          to small businesses in New York City.
         </p>
 
-        {% if item.publication_date %}
+      </div>
 
-        <p>
-          <strong>Published:</strong>
-          {{ item.publication_date }}
-        </p>
+      <div class="footer-column">
 
-        {% else %}
+        <h3>Explore</h3>
 
-        <p>
-          <strong>Publication date:</strong>
-          Not available
-        </p>
-
-        {% endif %}
-
-        <a href="{{ item.url }}" target="_blank" rel="noopener noreferrer">
-          View Original Source (opens new tab)
+        <a href="{{ url_for('home') }}#resources">
+          Business resources
         </a>
 
-      </article>
-
-      {% endfor %}
-
-      {% if not items %}
-
-      <div class="empty-state">
-
-        <h3>No matching resources found</h3>
-
-        <p>
-          Try a different keyword or select another business topic.
-        </p>
-
-        <a href="{{ url_for('home') }}">
-          View all resources
+        <a href="{{ url_for('home') }}#topics-heading">
+          Business topics
         </a>
 
       </div>
 
-      {% endif %}
+      <div class="footer-column">
 
-    </section>
+        <h3>About Clear Source</h3>
 
-  </main>
+        <a href="{{ url_for('about') }}">
+          Our mission
+        </a>
 
-  <footer>
+        <a href="{{ url_for('about') }}">
+          Social impact
+        </a>
 
-    <p>
-      Clear Source | IT 4998 Capstone Project
-    </p>
+        <a href="{{ url_for('about') }}">
+          Accessibility
+        </a>
+
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+
+      <span>&copy; 2026 Clear Source.</span>
+
+      <span>An independent educational initiative.</span>
+
+    </div>
 
   </footer>
 

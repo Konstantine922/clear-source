@@ -17,10 +17,26 @@ def home():
     search_query = request.args.get("search", "").strip()
 
     with get_db() as connection:
+
+        # Get all business topics
         topics = connection.execute(
             "SELECT * FROM topics ORDER BY topic_id"
         ).fetchall()
 
+        # Dashboard statistics
+        total_resources = connection.execute(
+            "SELECT COUNT(*) FROM information_items"
+        ).fetchone()[0]
+
+        total_topics = connection.execute(
+            "SELECT COUNT(*) FROM topics"
+        ).fetchone()[0]
+
+        total_sources = connection.execute(
+            "SELECT COUNT(*) FROM sources"
+        ).fetchone()[0]
+
+        # Search and filtering
         query = """
             SELECT i.title, i.summary, i.url, i.publication_date,
                    t.topic_name, s.source_name
@@ -60,8 +76,16 @@ def home():
         topics=topics,
         items=items,
         selected_topic=selected_topic,
-        search_query=search_query
+        search_query=search_query,
+        total_resources=total_resources,
+        total_topics=total_topics,
+        total_sources=total_sources
     )
+
+
+@app.route("/about")
+def about():
+    return render_template("about.html")
 
 
 if __name__ == "__main__":
